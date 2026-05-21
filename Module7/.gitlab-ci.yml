@@ -1,0 +1,14 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: python:3.11-slim
+
+  only:
+    - pushes
+
+  script:
+    - python --version
+    - pip install --no-cache-dir -r requirements.txt
+    - pytest -v
